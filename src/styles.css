@@ -15,3 +15,6 @@
 .mode-switch button,.reset,.brief-actions button{border-radius:var(--control-radius)}
 
 .service-panel[hidden]{display:none!important}.window-caption a:hover,.window-caption a:focus-visible{color:var(--blue);text-decoration:underline}
+
+/* Keep the single-word brand within the studio artwork at every size. */
+.studio-stamp{container-type:inline-size}.studio-stamp>span{font-size:clamp(28px,4vw,65px);font-size:clamp(24px,20cqw,90px);white-space:nowrap;letter-spacing:-.085em}
