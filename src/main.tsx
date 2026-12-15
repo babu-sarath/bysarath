@@ -63,9 +63,11 @@ function CursorGlow(){
   const el=ref.current;if(!el)return;
   const enabled=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
   let frame=0,x=0,y=0,tx=0,ty=0,visible=false;
-  const tick=()=>{frame=0;x+=(tx-x)*.19;y+=(ty-y)*.19;const near=Math.abs(tx-x)+Math.abs(ty-y)<.45;if(near){x=tx;y=ty;}el.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';if(!near&&visible)frame=requestAnimationFrame(tick);};
-  const hide=()=>{visible=false;el.classList.remove('is-visible');if(frame)cancelAnimationFrame(frame);frame=0;};
-  const move=(e:PointerEvent)=>{if(!enabled.matches||e.pointerType!=='mouse'){hide();return;}tx=e.clientX;ty=e.clientY;if(!visible){x=tx;y=ty;el.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';visible=true;el.classList.add('is-visible');}if(!frame)frame=requestAnimationFrame(tick);};
+  const layer=el.parentElement;if(!layer)return;
+  const paint=()=>{el.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';layer.style.setProperty('--halo-x',x+'px');layer.style.setProperty('--halo-y',y+'px');};
+  const tick=()=>{frame=0;x+=(tx-x)*.19;y+=(ty-y)*.19;const near=Math.abs(tx-x)+Math.abs(ty-y)<.45;if(near){x=tx;y=ty;}paint();if(!near&&visible)frame=requestAnimationFrame(tick);};
+  const hide=()=>{visible=false;layer.style.removeProperty('--halo-x');layer.style.removeProperty('--halo-y');el.classList.remove('is-visible');if(frame)cancelAnimationFrame(frame);frame=0;};
+  const move=(e:PointerEvent)=>{if(!enabled.matches||e.pointerType!=='mouse'){hide();return;}tx=e.clientX;ty=e.clientY;if(!visible){x=tx;y=ty;paint();visible=true;el.classList.add('is-visible');}if(!frame)frame=requestAnimationFrame(tick);};
   const leave=(e:PointerEvent)=>{if(!e.relatedTarget)hide();};
   const visibility=()=>{if(document.hidden)hide();};
   window.addEventListener('pointermove',move,{passive:true});window.addEventListener('pointerout',leave);window.addEventListener('blur',hide);document.addEventListener('visibilitychange',visibility);enabled.addEventListener('change',hide);
