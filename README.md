@@ -1,8 +1,21 @@
-# By Sarath — Portfolio
+# By Sarath — Interactive Portfolio
 
-Independent web design and development studio portfolio by Sarathchandra Babu.
+Independent web design and development by Sarathchandra Babu.
 
-## Getting started
+A spatial digital showroom rather than a conventional scrolling landing page. Built in React, TypeScript, Vite and GSAP, using an ivory, charcoal and electric-blue identity.
+
+## Features
+
+- Four navigable views: Studio, Work, Services and Contact.
+- Desktop project canvas with draggable windows, reset control and an alternative index layout.
+- Responsive mobile project index and floating navigation dock.
+- Project detail dialogs with direct links and optional embedded live previews.
+- Interactive services explorer and a project brief form.
+- Reduced-motion-aware transitions.
+
+The project covers are original typographic artwork, not screenshots. Embedded previews depend on the linked site's framing policy; a direct website link is always available.
+
+## Local development
 
 ```bash
 npm install
@@ -10,18 +23,10 @@ npm run dev
 npm run build
 ```
 
-React, TypeScript, Vite and GSAP. The website uses an ivory, charcoal and electric-blue editorial design with accessible, reduced-motion-aware animation and original project preview artwork.
-
 ## Deployment
 
-Deploy directly to a separate Vercel project called `by-sarath-portfolio`. Build: `npm run build`. Output: `dist`. Do not change the existing bysarath.in domain or DNS. GitHub remains the source of truth.
+Deploy to the existing Vercel project `by-sarath-portfolio` using Vite, build command `npm run build` and output `dist`. Commit changes to GitHub first, then deploy the same source independently to Vercel. Do not change bysarath.in DNS or custom domains.
 
 ## Contact
 
-Set `VITE_CONTACT_EMAIL` and optionally `VITE_WHATSAPP_NUMBER` (international digits only) at build time to enable direct enquiries. Without an email address, the form prepares a copyable project brief; it never claims to have sent an enquiry. No backend or tracking scripts are included.
-
-Project artwork is an original typographic interpretation, not a screenshot. Linked projects are distinguished from concept demos. Confirm all live project links and public contact information before using the site for outreach.
-
-## Design direction
-
-Swiss editorial typography, generous whitespace, selective scroll motion and asymmetric project showcases, inspired by contemporary independent creative studio portfolios.
+Set `VITE_CONTACT_EMAIL` and optionally `VITE_WHATSAPP_NUMBER` (international digits only) at build time to enable direct enquiries. Until configured, the form prepares a copyable project brief and does not claim to have sent an enquiry. No backend or analytics scripts are included.
