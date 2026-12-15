@@ -1,0 +1,10 @@
+import React from 'react';
+import {createRoot,hydrateRoot} from 'react-dom/client';
+import {App} from './main';
+import {views,pathFor,viewFromLocation,type View} from './seo';
+import './styles.css';
+const root=document.getElementById('root')!;
+const view=viewFromLocation(location.pathname,location.hash);
+if(views.includes(location.hash.slice(1) as View))history.replaceState(null,'',pathFor(view)+location.search);
+const app=<App initialView={view}/>;
+if(root.hasChildNodes()&&root.dataset.view===view)hydrateRoot(root,app);else createRoot(root).render(app);
