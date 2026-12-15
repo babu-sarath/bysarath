@@ -30,3 +30,7 @@ Deploy to the existing Vercel project `by-sarath-portfolio` using Vite, build co
 ## Contact
 
 Set `VITE_CONTACT_EMAIL` and optionally `VITE_WHATSAPP_NUMBER` (international digits only) at build time to enable direct enquiries. Until configured, the form prepares a copyable project brief and does not claim to have sent an enquiry. No backend or analytics scripts are included.
+
+## SEO
+
+The production build pre-renders Studio (`/`), Work (`/work`), Services (`/services`) and Contact (`/contact`) to real HTML before React hydration. Each page includes unique title/description, canonical and social metadata, and Person/WebSite/WebPage JSON-LD. The build also generates `robots.txt` and `sitemap.xml`. Old hash URLs are migrated in the browser. `VITE_SITE_URL` defaults to the existing Vercel origin; update it when the approved custom domain changes, rebuild and submit the sitemap to Google Search Console. Search rankings and indexing are not guaranteed.
